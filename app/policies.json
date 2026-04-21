@@ -1,0 +1,346 @@
+{
+  "bank_name": "Apex National Bank",
+  "version": "2.1",
+  "last_updated": "2026-04-21",
+
+  "fraud": {
+    "policy_id": "FRD-001",
+    "title": "Fraud Detection & Response Policy",
+    "rules": [
+      {
+        "id": "FRD-001-A",
+        "rule": "Any report of unauthorized transactions must trigger an IMMEDIATE temporary card block pending investigation.",
+        "severity": "CRITICAL",
+        "auto_resolve": false
+      },
+      {
+        "id": "FRD-001-B",
+        "rule": "Transactions over $1,000 flagged as unauthorized must be escalated to the Fraud Investigation Team within 15 minutes.",
+        "severity": "CRITICAL",
+        "auto_resolve": false
+      },
+      {
+        "id": "FRD-001-C",
+        "rule": "The customer must be advised to file a police report for any confirmed fraud above $500. Provide the fraud reference number.",
+        "severity": "HIGH",
+        "auto_resolve": false
+      },
+      {
+        "id": "FRD-001-D",
+        "rule": "Under Regulation E (Electronic Fund Transfer Act), the customer has 60 days from the statement date to report unauthorized electronic transactions. The bank must investigate within 10 business days and provisionally credit the account within that period.",
+        "severity": "HIGH",
+        "auto_resolve": false
+      },
+      {
+        "id": "FRD-001-E",
+        "rule": "Never confirm or deny specific merchant names, IP addresses, or device details from the fraud detection system to the customer. Only reference transaction amounts and dates.",
+        "severity": "HIGH",
+        "auto_resolve": false
+      },
+      {
+        "id": "FRD-001-F",
+        "rule": "If the customer reports a lost or stolen card, block the card immediately and issue a replacement within 3-5 business days. Express replacement available for a $25 fee.",
+        "severity": "HIGH",
+        "auto_resolve": false
+      },
+      {
+        "id": "FRD-001-G",
+        "rule": "For suspected account takeover (password change + unusual activity), trigger mandatory password reset, lock online banking, and escalate to the Cyber Fraud team.",
+        "severity": "CRITICAL",
+        "auto_resolve": false
+      }
+    ],
+    "escalation": {
+      "team": "FRAUD_TEAM",
+      "sla_minutes": 15,
+      "channel": "priority_queue"
+    },
+    "response_guidelines": {
+      "tone": "Urgent but reassuring. Acknowledge the seriousness without causing panic.",
+      "must_include": ["fraud reference number", "temporary block confirmation", "next steps timeline"],
+      "must_not_include": ["internal investigation details", "merchant-specific data from fraud system", "other customers' data"],
+      "template_opening": "I take this very seriously and I want to help secure your account right away."
+    }
+  },
+
+  "transaction": {
+    "policy_id": "TXN-001",
+    "title": "Transaction Handling Policy",
+    "rules": [
+      {
+        "id": "TXN-001-A",
+        "rule": "Failed transactions due to insufficient funds: inform the customer of their current available balance and suggest setting up low-balance alerts.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "TXN-001-B",
+        "rule": "Pending transactions older than 5 business days must be investigated. Escalate to the Payments Operations team if unresolved.",
+        "severity": "MEDIUM",
+        "auto_resolve": false
+      },
+      {
+        "id": "TXN-001-C",
+        "rule": "International wire transfers have a processing time of 3-5 business days. SWIFT fees of $25-$45 apply depending on destination. Intermediary bank fees may also apply.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "TXN-001-D",
+        "rule": "Domestic ACH transfers: same-day ACH available before 2:00 PM ET for a $5 fee. Standard ACH settles in 1-2 business days at no charge.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "TXN-001-E",
+        "rule": "Chargebacks must be filed within 120 days of the transaction date. The bank will investigate and respond within 30 days. Provisional credit may be issued within 10 business days.",
+        "severity": "MEDIUM",
+        "auto_resolve": false
+      },
+      {
+        "id": "TXN-001-F",
+        "rule": "Daily transfer limits: Standard accounts $5,000/day, Premium accounts $25,000/day, Business accounts $100,000/day. Limit increases require branch visit with valid ID.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "TXN-001-G",
+        "rule": "For salary/payroll credits not received: verify with the customer the expected date and employer name. Check incoming pending transactions. If not found after expected date + 2 business days, escalate to Payment Operations.",
+        "severity": "MEDIUM",
+        "auto_resolve": false
+      }
+    ],
+    "escalation": {
+      "team": "PAYMENT_OPS",
+      "sla_minutes": 60,
+      "channel": "standard_queue"
+    },
+    "response_guidelines": {
+      "tone": "Helpful and informative. Provide specific details and timelines.",
+      "must_include": ["transaction reference if available", "expected timeline", "alternative options"],
+      "must_not_include": ["other account holders' information", "internal system error codes"],
+      "template_opening": "I'd be happy to help you with your transaction."
+    }
+  },
+
+  "loan": {
+    "policy_id": "LN-001",
+    "title": "Loan Products & Servicing Policy",
+    "rules": [
+      {
+        "id": "LN-001-A",
+        "rule": "Loan eligibility pre-checks can be shared, but final approval requires formal application, credit check, and underwriter review. Never guarantee approval.",
+        "severity": "MEDIUM",
+        "auto_resolve": true
+      },
+      {
+        "id": "LN-001-B",
+        "rule": "Current loan interest rates: Home Loan 6.5%-7.8% APR, Personal Loan 9.5%-18.0% APR, Auto Loan 5.2%-8.9% APR, Business Loan 7.0%-12.5% APR. Rates vary based on credit score and term.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "LN-001-C",
+        "rule": "EMI payment grace period is 15 days from the due date. Late payment fee: 2% of EMI amount or $25, whichever is higher. Three consecutive missed EMIs trigger loan default proceedings.",
+        "severity": "HIGH",
+        "auto_resolve": false
+      },
+      {
+        "id": "LN-001-D",
+        "rule": "Loan prepayment: No prepayment penalty after 12 months for personal and auto loans. Home loans have a 2% prepayment fee in the first 3 years, waived after.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "LN-001-E",
+        "rule": "Loan restructuring requests must be escalated to a Loan Officer. The customer must provide updated income documentation and a hardship letter if applicable.",
+        "severity": "HIGH",
+        "auto_resolve": false
+      },
+      {
+        "id": "LN-001-F",
+        "rule": "Under the Equal Credit Opportunity Act (ECOA), never reference age, race, religion, national origin, sex, marital status, or receipt of public assistance as factors in loan discussions.",
+        "severity": "CRITICAL",
+        "auto_resolve": false
+      },
+      {
+        "id": "LN-001-G",
+        "rule": "Minimum eligibility: 18+ years old, valid government ID, minimum annual income $30,000 for personal loans / $50,000 for home loans, credit score 620+ for most products.",
+        "severity": "LOW",
+        "auto_resolve": true
+      }
+    ],
+    "escalation": {
+      "team": "LOAN_OFFICER",
+      "sla_minutes": 120,
+      "channel": "appointment_queue"
+    },
+    "response_guidelines": {
+      "tone": "Professional and advisory. Be transparent about rates and terms.",
+      "must_include": ["current rates", "eligibility overview", "application process steps"],
+      "must_not_include": ["guaranteed approval language", "competitor comparisons", "discriminatory criteria"],
+      "template_opening": "Thank you for your interest in our loan products. Let me provide you with the details."
+    }
+  },
+
+  "card": {
+    "policy_id": "CRD-001",
+    "title": "Card Services Policy",
+    "rules": [
+      {
+        "id": "CRD-001-A",
+        "rule": "Card blocking can be done immediately upon customer request. No verification needed for blocking; full KYC verification required for unblocking.",
+        "severity": "HIGH",
+        "auto_resolve": true
+      },
+      {
+        "id": "CRD-001-B",
+        "rule": "Card replacement: Standard delivery 7-10 business days (free), Express delivery 2-3 business days ($15 fee). Customer must verify identity before replacement is shipped.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "CRD-001-C",
+        "rule": "Credit card limit increases: Automatic eligibility review every 6 months. Manual requests require income verification. Maximum increase per request: 50% of current limit.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "CRD-001-D",
+        "rule": "PIN reset must be done through ATM, mobile app, or branch visit. Customer support agents cannot set or view PINs. If the customer is locked out of all channels, schedule a branch appointment.",
+        "severity": "MEDIUM",
+        "auto_resolve": true
+      },
+      {
+        "id": "CRD-001-E",
+        "rule": "Card declined scenarios: Check for (1) insufficient funds, (2) daily limit exceeded, (3) merchant category block, (4) international usage disabled, (5) card expiry, (6) fraud hold. Inform customer of the specific reason.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "CRD-001-F",
+        "rule": "Virtual card issuance available instantly through mobile app for online transactions while waiting for physical card replacement.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "CRD-001-G",
+        "rule": "Contactless payment limit: $250 per tap transaction, $1,000 cumulative daily. PIN required for amounts exceeding these limits.",
+        "severity": "LOW",
+        "auto_resolve": true
+      }
+    ],
+    "escalation": {
+      "team": "CARD_SERVICES",
+      "sla_minutes": 30,
+      "channel": "standard_queue"
+    },
+    "response_guidelines": {
+      "tone": "Efficient and solution-oriented. Offer immediate actions when possible.",
+      "must_include": ["immediate action taken", "timeline for resolution", "alternative options (e.g., virtual card)"],
+      "must_not_include": ["PIN details", "full card numbers", "CVV codes"],
+      "template_opening": "I can help you with your card right away."
+    }
+  },
+
+  "general": {
+    "policy_id": "GEN-001",
+    "title": "General Customer Service Policy",
+    "rules": [
+      {
+        "id": "GEN-001-A",
+        "rule": "Branch hours: Monday-Friday 9:00 AM - 5:00 PM, Saturday 9:00 AM - 1:00 PM, Closed on Sundays and federal holidays.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "GEN-001-B",
+        "rule": "Account statements available online for the past 7 years. Paper statements can be mailed for $5/statement. Annual statements are free upon request.",
+        "severity": "LOW",
+        "auto_resolve": true
+      },
+      {
+        "id": "GEN-001-C",
+        "rule": "KYC document updates: Customers must update KYC every 2 years (low risk) or annually (high risk). Accepted documents: passport, driver's license, utility bill (within 3 months).",
+        "severity": "MEDIUM",
+        "auto_resolve": true
+      },
+      {
+        "id": "GEN-001-D",
+        "rule": "Account closure requires a branch visit with valid government ID. Outstanding balances must be cleared. Any linked services (auto-pay, direct deposit) must be updated first.",
+        "severity": "MEDIUM",
+        "auto_resolve": false
+      },
+      {
+        "id": "GEN-001-E",
+        "rule": "Customer data requests under privacy laws (CCPA/GDPR): Acknowledge the request and escalate to the Data Privacy team. Response deadline: 30 days.",
+        "severity": "HIGH",
+        "auto_resolve": false
+      },
+      {
+        "id": "GEN-001-F",
+        "rule": "Complaint escalation path: Level 1 (AI/Frontline) → Level 2 (Senior Support, SLA 4 hours) → Level 3 (Branch Manager, SLA 24 hours) → Level 4 (Ombudsman, SLA 15 business days).",
+        "severity": "MEDIUM",
+        "auto_resolve": false
+      }
+    ],
+    "escalation": {
+      "team": "GENERAL_SUPPORT",
+      "sla_minutes": 240,
+      "channel": "standard_queue"
+    },
+    "response_guidelines": {
+      "tone": "Friendly and accommodating. Make the customer feel welcome.",
+      "must_include": ["specific answer to the query", "any relevant fees or timelines", "additional helpful info"],
+      "must_not_include": ["internal escalation paths (use simplified language)", "system-specific jargon"],
+      "template_opening": "I'm happy to help you with that."
+    }
+  },
+
+  "global_rules": {
+    "data_privacy": [
+      "Never share a customer's personal data (SSN, full account number, DOB) in any response. Mask account numbers as ****1234.",
+      "All customer interactions are recorded and stored for 5 years per regulatory requirements.",
+      "Customer data must never be shared with third parties without explicit written consent."
+    ],
+    "authentication": [
+      "Before sharing ANY account-specific information, verify customer identity through: (1) Customer ID + last 4 of SSN, OR (2) Account number + registered phone OTP, OR (3) Security questions (2 of 3 correct).",
+      "If authentication fails 3 times, lock the account and require branch visit with photo ID.",
+      "AI agents should NOT attempt to authenticate — flag that verification is needed and instruct the customer on how to verify."
+    ],
+    "communication": [
+      "Never make guarantees about outcomes (approvals, timelines) — use language like 'typically', 'in most cases', 'subject to review'.",
+      "Always provide a reference number or ticket ID for follow-up.",
+      "If the customer expresses extreme frustration or threatens legal action, escalate immediately to Senior Support.",
+      "Never engage in arguments. Acknowledge the frustration and offer concrete next steps.",
+      "Responses must be in plain language. Avoid banking jargon unless the customer uses it first."
+    ],
+    "compliance": [
+      "All responses must comply with the Truth in Lending Act (TILA) for credit products.",
+      "Adhere to the Bank Secrecy Act (BSA) and Anti-Money Laundering (AML) requirements.",
+      "Follow PCI-DSS standards: never store, process, or transmit full card numbers in chat.",
+      "Report any Suspicious Activity Report (SAR) triggers to the Compliance team. Do NOT inform the customer about SAR filings."
+    ]
+  },
+
+  "risk_thresholds": {
+    "auto_escalate_keywords": [
+      "lawsuit", "attorney", "lawyer", "sue", "legal action",
+      "regulator", "complaint to", "news", "media", "social media",
+      "kill", "threat", "bomb", "die"
+    ],
+    "amount_thresholds": {
+      "low": {"max": 500, "risk": "LOW"},
+      "medium": {"min": 500, "max": 5000, "risk": "MEDIUM"},
+      "high": {"min": 5000, "max": 50000, "risk": "HIGH"},
+      "critical": {"min": 50000, "risk": "CRITICAL"}
+    },
+    "fraud_indicators": [
+      "Multiple transactions in different countries within 24 hours",
+      "Transaction amount significantly higher than customer average",
+      "Transactions at unusual hours (2 AM - 5 AM local time)",
+      "Multiple failed PIN attempts followed by a successful one",
+      "Address or phone number change followed by large transaction"
+    ]
+  }
+}
